@@ -3,32 +3,113 @@
 This is a starting point for Java solutions to the
 ["Build Your Own Shell" Challenge](https://app.codecrafters.io/courses/shell/overview).
 
-In this challenge, you'll build your own POSIX compliant shell that's capable of
-interpreting shell commands, running external programs and builtin commands like
-cd, pwd, echo and more. Along the way, you'll learn about shell command parsing,
-REPLs, builtin commands, and more.
+# Build Your Own Shell (Java)
 
-**Note**: If you're viewing this repo on GitHub, head over to
-[codecrafters.io](https://codecrafters.io) to try the challenge.
+A lightweight POSIX-inspired shell built in Java from scratch.
 
-# Passing the first stage
+This project is my implementation of the CodeCrafters "Build Your Own Shell" challenge, where I recreated core shell functionality including command parsing, built-in commands, process execution, path resolution, piping, and redirection.
 
-The entry point for your `shell` implementation is in `src/main/java/Main.java`.
-Study and uncomment the relevant code, then run the command below to execute the
-tests on our servers:
+## Features
 
-```sh
+* Interactive REPL (Read-Eval-Print Loop)
+* Built-in commands
+
+  * `echo`
+  * `pwd`
+  * `cd`
+  * `type`
+  * `exit`
+* External command execution
+* PATH-based executable discovery
+* Quoted string and escape sequence handling
+* Input/Output redirection
+* Command pipelines
+* POSIX-style shell behavior
+
+## Tech Stack
+
+* Java
+* Maven
+* ProcessBuilder API
+* POSIX Shell Concepts
+
+## Project Structure
+
+```text
+src/
+└── main/
+    └── java/
+        └── Main.java
+
+your_program.sh
+pom.xml
+README.md
+```
+
+## Running the Shell
+
+### Prerequisites
+
+* Java 17+
+* Maven
+
+### Start the Shell
+
+```bash
+./your_program.sh
+```
+
+### Submit to CodeCrafters
+
+```bash
 codecrafters submit
 ```
 
-Time to move on to the next stage!
+## Example
 
-# Stage 2 & beyond
+```bash
+$ echo Hello World
+Hello World
 
-Note: This section is for stages 2 and beyond.
+$ pwd
+/home/user
 
-1. Ensure you have `mvn` installed locally
-1. Run `./your_program.sh` to run your program, which is implemented in
-   `src/main/java/Main.java`.
-1. Run `codecrafters submit` to submit your solution to CodeCrafters. Test
-   output will be streamed to your terminal.
+$ cd projects
+
+$ type echo
+echo is a shell builtin
+
+$ ls
+README.md
+src/
+pom.xml
+```
+
+## What I Learned
+
+Building this project helped me understand:
+
+* How command-line shells work internally
+* Process creation and management
+* Command parsing techniques
+* Input and output streams
+* File redirection
+* Inter-process communication using pipes
+* Operating system fundamentals
+
+## Future Enhancements
+
+* Command history
+* Auto-completion
+* Environment variable expansion
+* Background job execution
+* Alias support
+* Shell scripting support
+
+## Acknowledgements
+
+Inspired by the CodeCrafters "Build Your Own Shell" challenge, which focuses on building real-world software from first principles.
+
+## License
+
+This project is licensed under the MIT License.
